@@ -1,5 +1,42 @@
-# Vue 3 + TypeScript + Vite
+# tmpl-javascript-pnpm-vue
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+KubeRocketCI template for a single-page web app built with Vue 3, TypeScript and Vite, served by nginx.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Stack
+
+| Component       | Version                                            |
+| --------------- | -------------------------------------------------- |
+| Node.js (build) | 24 LTS                                             |
+| Vue             | 3                                                  |
+| TypeScript      | 6                                                  |
+| Vite            | 8                                                  |
+| Package manager | pnpm 11                                            |
+| Tests           | Vitest, Vue Test Utils, V8 coverage                |
+| Runtime image   | `nginxinc/nginx-unprivileged:1.31-alpine3.23-slim` |
+
+## Scripts
+
+```bash
+pnpm install --frozen-lockfile                  # install dependencies
+pnpm run dev             # dev server with HMR
+pnpm run build           # type-check and build to dist/
+pnpm run type-check      # vue-tsc
+pnpm run lint            # ESLint
+pnpm run format:check    # Prettier
+pnpm test                # run the tests
+pnpm run test:coverage   # tests with coverage
+```
+
+## Docker
+
+The Dockerfile copies the built `dist/`, so build first. nginx listens on port 8080.
+
+```bash
+pnpm install --frozen-lockfile && pnpm run build
+docker build -t tmpl-javascript-pnpm-vue .
+docker run --rm -p 8080:8080 tmpl-javascript-pnpm-vue
+```
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
